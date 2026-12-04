@@ -7,6 +7,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wristimal | Service at your Wrist</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Cpath fill='%23159a91' d='M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.5-33.3S-2.7 179.3 21.8 165.3s59.7 .9 78.5 33.3zM69.2 401.2C121.6 259.9 214.7 224 256 224s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7c-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2C84.9 480 64 459.1 64 433.3v-1.6c0-10.4 1.6-20.8 5.2-30.5zM421.8 282.7c-24.5-14-29.1-51.7-10.2-84.1s54-47.3 78.5-33.3s29.1 51.7 10.2 84.1s-54 47.3-78.5 33.3zM310.1 189.7c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5z'/%3E%3C/svg%3E">
   <style>
     /* --- Base & Layout --- */
     * {
@@ -230,14 +231,10 @@
       cursor: pointer;
     }
 
-    .btn.primary {
+    .btn.primary,
+    .btn.secondary {
       background: #0d7f79;
       color: white;
-    }
-
-    .btn.secondary {
-      background: #e2f5f1;
-      color: #0b5956;
     }
 
     .btn.danger {
@@ -558,6 +555,110 @@
       0% { left: -40%; }
       100% { left: 100%; }
     }
+
+    /* Load Saved Contact Button */
+    .load-contact-btn {
+      background: rgba(21, 154, 145, 0.12);
+      color: #159a91;
+      border: 1px solid rgba(21, 154, 145, 0.4);
+      margin-bottom: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .load-contact-btn:hover {
+      background: rgba(21, 154, 145, 0.22);
+      border-color: #159a91;
+    }
+
+    .saved-contact-card {
+      background: rgba(21, 154, 145, 0.1);
+      border: 1px solid rgba(21, 154, 145, 0.35);
+      border-left: 4px solid #159a91;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+    }
+
+    .saved-contact-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #159a91;
+      margin-bottom: 4px;
+    }
+
+    .saved-contact-body {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center; /* Centers × right between Line 2 (Name) and Line 3 (Phone) */
+      gap: 12px;
+    }
+
+    .saved-contact-details {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .saved-contact-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .saved-contact-phone {
+      font-size: 0.92rem;
+      opacity: 0.8;
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Remove Contact Button */
+    .remove-contact-btn {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .remove-contact-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+    }
+
+    /* Polished Circular Remove '×' Button */
+    .single-remove-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      color: #dc2626;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .single-remove-btn:hover,
+    .single-remove-btn:active {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #ffffff;
+      transform: scale(1.06);
+    }
   </style>
 </head>
 
@@ -628,35 +729,35 @@
           <span class="good" style="font-size: 12px;" id="monitoringState">● Example data</span>
         </div>
 
-        <!-- Live Biometric Grid -->
+                <!-- Live Biometric Grid -->
         <div class="row" style="margin: 17px 0 12px;">
           <strong>Your body signals</strong>
-          <span class="muted" id="dataSource">Sample readings</span>
+          <span class="muted" id="dataSource">Not connected</span>
         </div>
 
         <div class="metrics">
           <div class="card">
             <div class="metric-name">♥ Heart Rate</div>
-            <div class="metric-value"><span id="heartRate">74</span> <span class="metric-unit">bpm</span></div>
+            <div class="metric-value"><span id="heartRate">—</span> <span class="metric-unit">bpm</span></div>
             <div class="muted">Pulse reading</div>
           </div>
 
           <div class="card">
             <div class="metric-name">◉ Blood Oxygen</div>
-            <div class="metric-value"><span id="oxygen">98</span><span class="metric-unit"> %</span></div>
+            <div class="metric-value"><span id="oxygen">—</span><span class="metric-unit"> %</span></div>
             <div class="muted">SpO₂ reading</div>
           </div>
 
           <div class="card">
             <div class="metric-name">〰 Skin Conductance</div>
-            <div class="metric-value"><span id="conductance">2.40</span> <span class="metric-unit">µS</span></div>
+            <div class="metric-value"><span id="conductance">—</span> <span class="metric-unit">µS</span></div>
             <div class="muted">EDA / GSR</div>
           </div>
 
           <div class="card">
             <div class="metric-name">Body Arousal</div>
-            <div class="metric-value good" id="stressLevel" style="font-size: 17px;">Not evaluated</div>
-            <div class="muted">Class demo indicator only</div>
+            <div class="metric-value muted" id="stressLevel" style="font-size: 17px;">—</div>
+            <div class="muted">Health Status</div>
           </div>
         </div>
 
@@ -672,7 +773,7 @@
             <span class="muted">5 seconds ago</span>
             <span class="muted">Now</span>
           </div>
-          <button class="btn outline full" onclick="resetHeartRateGraph()">Clear Heart Rate Graph</button>
+          <!-- <button class="btn outline full" onclick="resetHeartRateGraph()">Clear Heart Rate Graph</button> -->
         </div>
 
         <!-- Active Profile & Battery Cards -->
@@ -686,7 +787,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <!-- <div class="card">
           <div class="row">
             <div>
               <strong style="font-size: 13px;">Wristimal Band Battery</strong>
@@ -694,15 +795,17 @@
             </div>
             <strong id="batteryValue">—</strong>
           </div>
-        </div>
+        </div> -->
 
         <!-- Primary Actions & Disclaimer -->
         <button class="btn primary full" onclick="startCalming()">Start Calming Exercise</button>
+        <button class="btn secondary full" id="calibrateBtn" onclick="startBaselineCalibration()">Calibrate Baseline (5s)</button>
         <button class="btn danger full" onclick="navigate('emergency')">SOS — Emergency Help</button>
-        <p class="disclaimer">Class demonstration only. Readings and demo alert logic are not validated for medical use. No automatic emergency messages are sent.</p>
+
+        <!-- <p class="disclaimer">Class demonstration only. Readings and demo alert logic are not validated for medical use. No automatic emergency messages are sent.</p> -->
       </section>
 
-            <!-- Alerts Page -->
+        <!-- Alerts Page -->
       <section class="page" id="alerts">
         <p class="muted" style="margin-top: 25px;">MONITORING &amp; SUPPORT</p>
         <h1>Alerts</h1>
@@ -743,6 +846,7 @@
             </div>
             <input class="switch" type="checkbox" checked aria-label="Skin conductance alerts">
           </div>
+          
 
           <div class="setting">
             <div>
@@ -874,7 +978,7 @@
           <p class="disclaimer">No posture or blood pressure is measured. The example HR-change rule is not a POTS diagnostic criterion.</p>
         </div>
 
-        <p class="disclaimer">Profile thresholds are illustrative only and do not trigger automatic emergency services or notifications.</p>
+        <!-- <p class="disclaimer">Profile thresholds are illustrative only and do not trigger automatic emergency services or notifications.</p> -->
       </section>
 
             <!-- Device Page -->
@@ -884,8 +988,41 @@
 
         <!-- Bluetooth Connection Card -->
         <div class="card soft" style="text-align: center;">
-          <svg width="260" height="170" viewBox="0 0 300 190" role="img" aria-label="Solid black screenless Wristimal sensor band">
+          <!-- <svg width="260" height="170" viewBox="0 0 300 190" role="img" aria-label="Solid black screenless Wristimal sensor band">
             <use href="#wristimalBand"></use>
+          </svg> -->
+          <svg width="260" height="170" viewBox="0 0 300 190" role="img" aria-label="Dog paw wearing the Wristimal biometric wristband">
+            <!-- Soft Teal Background Halo -->
+            <circle cx="150" cy="95" r="78" fill="#e2f5f1" />
+            <circle cx="150" cy="95" r="60" fill="#d0efe9" />
+
+            <!-- Subtle Biometric Pulse Waves -->
+            <path d="M68 82 Q56 95 68 108" fill="none" stroke="#159a91" stroke-width="3" stroke-linecap="round" opacity="0.5" />
+            <path d="M232 82 Q244 95 232 108" fill="none" stroke="#159a91" stroke-width="3" stroke-linecap="round" opacity="0.5" />
+
+            <!-- Dog Arm / Foreleg -->
+            <path d="M110 175 L114 102 C114 78, 186 78, 186 102 L190 175 Z" fill="#ffffff" stroke="#0b2242" stroke-width="3.5" stroke-linejoin="round" />
+
+            <!-- Four Cute Rounded Dog Toes at Top of Paw -->
+            <ellipse cx="118" cy="74" rx="11" ry="15" transform="rotate(-18 118 74)" fill="#ffffff" stroke="#0b2242" stroke-width="3.5" />
+            <ellipse cx="139" cy="61" rx="11" ry="16" transform="rotate(-6 139 61)" fill="#ffffff" stroke="#0b2242" stroke-width="3.5" />
+            <ellipse cx="161" cy="61" rx="11" ry="16" transform="rotate(6 161 61)" fill="#ffffff" stroke="#0b2242" stroke-width="3.5" />
+            <ellipse cx="182" cy="74" rx="11" ry="15" transform="rotate(18 182 74)" fill="#ffffff" stroke="#0b2242" stroke-width="3.5" />
+
+            <!-- Soft Paw Pad Hint -->
+            <path d="M135 94 C135 86, 165 86, 165 94 C168 102, 160 106, 150 106 C140 106, 132 102, 135 94 Z" fill="#d9f2ed" />
+
+            <!-- Wristimal Smart Wristband Wrapped Around the Paw's Wrist (#159a91) -->
+            <rect x="108" y="118" width="84" height="22" rx="11" fill="#159a91" stroke="#0b2242" stroke-width="3" />
+            
+            <!-- Band Keeper Loop -->
+            <rect x="174" y="116" width="8" height="26" rx="3" fill="#0d7f79" stroke="#0b2242" stroke-width="2" />
+
+            <!-- Sleek Screenless Sensor Module on Band -->
+            <rect x="131" y="113" width="38" height="32" rx="9" fill="#081817" stroke="#0b2242" stroke-width="2.5" />
+            
+            <!-- Live Heartbeat Pulse Line on Sensor -->
+            <polyline points="137,129 144,129 147,121 151,137 155,129 163,129" fill="none" stroke="#159a91" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <h2>Wristimal Band 01</h2>
           <p class="muted" id="bluetoothStatus" role="status">Not connected — sample readings</p>
@@ -910,47 +1047,62 @@
           <div class="setting">
             <div>
               <strong>Automatic Monitoring</strong>
-              <div class="muted">UI preference only</div>
+              <!-- <div class="muted">UI preference only</div> -->
             </div>
             <input class="switch" type="checkbox" checked>
           </div>
 
-          <div class="setting">
+          <!-- <div class="setting">
             <div>
               <strong>Quiet Mode</strong>
               <div class="muted">UI preference only</div>
             </div>
             <input class="switch" type="checkbox">
-          </div>
+          </div> -->
         </div>
 
-        <p class="disclaimer">Bluetooth requires HTTPS or localhost and a supported browser such as desktop Chrome or Edge. ESP32 firmware must use the matching UUIDs and send the CSV values.</p>
+        <!-- <p class="disclaimer">Bluetooth requires HTTPS or localhost and a supported browser such as desktop Chrome or Edge. ESP32 firmware must use the matching UUIDs and send the CSV values.</p> -->
       </section>
 
       <!-- Emergency Protection Page -->
       <section class="page" id="emergency">
         <p class="muted" style="margin-top: 25px;">SAFETY &amp; EMERGENCY SUPPORT</p>
-        <h1>Emergency Protection</h1>
+        <h1 style="margin-bottom: 2px;">Emergency Protection</h1>
         <p class="muted">Choose someone you can contact manually during the demonstration.</p>
 
-        <!-- Emergency Contact Form -->
+        <!-- Emergency Contact Card -->
         <div class="card">
-          <h2>Emergency Contact</h2>
-          <p class="muted">Stored in this browser only. Use test information for a public presentation.</p>
+          <h2 style="margin-bottom: 2px;">Emergency Contact</h2>
+          <p class="muted" style="margin-bottom: 10px; margin-top: 1px;">By saving a contact, you consent to Wristimal immediately notifying all saved emergency contacts if an emergency event is detected.</p>
 
-          <div class="contact-field">
-            <label for="contactName">Contact Name</label>
-            <input id="contactName" type="text" placeholder="Contact name">
+          <!-- VIEW MODE: Saved Contacts List + Add Button -->
+          <div id="savedContactsView" style="display: none;">
+            <div id="savedContactsList" class="saved-contacts-list"></div>
+
+            <button class="btn add-more-btn full" onclick="openContactForm()">
+              + Add More Contact
+            </button>
           </div>
 
-          <div class="contact-field">
-            <label for="contactPhone">Phone Number</label>
-            <input id="contactPhone" type="tel" placeholder="555-123-4567">
-          </div>
+          <!-- FORM MODE: Input Fields -->
+          <div id="contactFormView">
+            <div class="contact-field">
+              <label for="contactName">Contact Name</label>
+              <input id="contactName" type="text" placeholder="Contact name">
+            </div>
 
-          <button class="btn primary full" onclick="saveEmergencyContact()">Save Emergency Contact</button>
-          <div class="saved-contact" id="savedContact"></div>
-          <button class="btn outline full" onclick="removeEmergencyContact()">Remove Saved Contact</button>
+            <div class="contact-field">
+              <label for="contactPhone">Phone Number</label>
+              <input id="contactPhone" type="tel" placeholder="555-123-4567" maxlength="14" oninput="formatPhoneInput(this)">
+            </div>
+
+            <button class="btn primary full" onclick="saveEmergencyContact()">Save Emergency Contact</button>
+            
+            <!-- Cancel button only appears if you already have at least 1 saved contact -->
+            <button class="btn outline full" id="cancelContactFormBtn" onclick="closeContactForm()" style="display: none; margin-top: 8px;">
+              Back to Saved Contacts
+            </button>
+          </div>
         </div>
 
         <!-- Demo Alert Preferences -->
@@ -959,7 +1111,7 @@
           <div class="setting">
             <div>
               <strong>Sensor-Based Demo Alerts</strong>
-              <div class="muted">Enable the alert simulation</div>
+              <div class="muted" style="margin-top: 10px;">Enable the alert simulation</div>
             </div>
             <input class="switch" type="checkbox" id="autoAlerts" checked>
           </div>
@@ -1024,8 +1176,16 @@
 
       <button data-nav="device" onclick="navigate('device')">
         <span class="nav-icon">
-          <svg width="27" height="23" viewBox="0 0 300 190" aria-hidden="true">
-            <use href="#wristimalBand"></use>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Wristband Strap -->
+            <rect x="3" y="13" width="18" height="6" rx="3" />
+            <!-- Sensor Module -->
+            <rect x="8" y="11.5" width="8" height="9" rx="2" fill="currentColor" />
+            <!-- Paw Toes Above Band -->
+            <circle cx="7.5" cy="8.5" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="10.5" cy="6.5" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="13.5" cy="6.5" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="16.5" cy="8.5" r="1.4" fill="currentColor" stroke="none" />
           </svg>
         </span>
         Device
@@ -1040,6 +1200,11 @@
 
   <script>
     "use strict";
+
+    setTimeout(() => {
+      const splash = document.getElementById("splashScreen");
+      if (splash) splash.classList.add("hidden");
+    }, 1500);
 
     /* ==========================================================================
        1. Constants & App State
@@ -1070,7 +1235,7 @@
 
     // User & Reading State
     let emergencyContact = null;
-    let latestReading = { heartRate: 74, oxygen: 98, conductance: 2.4 };
+    let latestReading = { heartRate: null, oxygen: null, conductance: null };
 
     // Condition Profile State
     let anxietyBaseline = null;
@@ -1264,36 +1429,41 @@
       }
     }
 
-        /* ==========================================================================
+    /* ==========================================================================
        5. Baselines & Condition Mode Processing
        ========================================================================== */
     function recordAnxietyBaseline() {
-      anxietyBaseline = { ...latestReading };
+      const currentHR = Number(document.getElementById("heartRate")?.textContent);
+      const currentEDA = Number(document.getElementById("conductance")?.textContent);
+
+      if (!Number.isFinite(currentHR) || currentHR <= 0 || !Number.isFinite(currentEDA)) {
+        modeText("anxietyResponse", "Place finger on sensor first so live HR and EDA can be recorded.");
+        return;
+      }
+
+      anxietyBaseline = { heartRate: currentHR, conductance: currentEDA };
       anxietyChangeCount = 0;
-      anxietyPoints.length = 0;
-
-      pushPoint(anxietyPoints, {
-        t: Date.now(),
-        hr: latestReading.heartRate,
-        eda: latestReading.conductance
-      });
-
-      modeText("anxietyHRBaseline", latestReading.heartRate.toFixed(0) + " bpm");
-      modeText("anxietyEDABaseline", latestReading.conductance.toFixed(2) + " µS");
-      modeText("anxietyResponse", "Baseline snapshot recorded. New measurements will be compared against it.");
-      drawAllCharts();
+      modeText("anxietyHRBaseline", `${currentHR} bpm`);
+      modeText("anxietyEDABaseline", `${currentEDA.toFixed(2)} µS`);
+      modeText("anxietyResponse", "Baseline recorded! Comparing incoming signals with your baseline.");
     }
 
-    function recordPotsBaseline() {
-      potsBaseline = latestReading.heartRate;
+        function recordPotsBaseline() {
+      const liveHR = Number(latestReading?.heartRate);
+      if (!Number.isFinite(liveHR) || liveHR <= 0) {
+        modeText("potsResponse", "Place finger on sensor first so live resting HR can be recorded.");
+        return;
+      }
+
+      potsBaseline = liveHR;
       potsStanding = false;
       potsStart = null;
       potsPoints.length = 0;
       potsChangeCount = 0;
 
       modeText("potsBaseline", potsBaseline.toFixed(0) + " bpm");
-      modeText("potsDifference", "-");
-      modeText("potsResponse", "Resting baseline saved. Press I'm Standing to start the observation.");
+      modeText("potsDifference", "—");
+      modeText("potsResponse", "Resting baseline saved (" + potsBaseline.toFixed(0) + " bpm). Stand up and press 'I'm Standing'.");
       modeText("potsGraphNote", "Waiting for the standing observation.");
       drawAllCharts();
     }
@@ -1304,14 +1474,20 @@
         return;
       }
 
+      const liveHR = Number(latestReading?.heartRate);
+      if (!Number.isFinite(liveHR) || liveHR <= 0) {
+        modeText("potsResponse", "Keep finger on sensor so live standing HR can be measured.");
+        return;
+      }
+
       potsStanding = true;
       potsChangeCount = 0;
       potsStart = Date.now();
       potsPoints.length = 0;
 
-      pushPoint(potsPoints, { t: 0, hr: latestReading.heartRate });
-      modeText("potsResponse", "Standing observation started. Record symptoms if you have any.");
-      modeText("potsGraphNote", "Time in seconds since tapping I'm Standing.");
+      pushPoint(potsPoints, { t: 0, hr: liveHR });
+      modeText("potsResponse", "Standing observation started. Log symptoms below if needed.");
+      modeText("potsGraphNote", "Time in seconds since tapping 'I'm Standing'.");
       drawAllCharts();
     }
 
@@ -1556,32 +1732,118 @@
 
     window.addEventListener("resize", drawAllCharts);
 
-      /* ==========================================================================
-       7. Emergency Contact Management
-       ========================================================================== */
-    function displaySavedContact() {
-      const box = $("savedContact");
-      if (!emergencyContact) {
-        box.style.display = "none";
+    /* ==========================================================================
+   7. Emergency Contact Management (Multi-Contact Support)
+   ========================================================================== */
+    let emergencyContacts = [];
+
+    function formatPhoneNumber(value) {
+      const digits = value.replace(/\D/g, "");
+      if (digits.length === 11 && digits.startsWith("1")) {
+        return "+1 " + digits.slice(1, 4) + "-" + digits.slice(4, 7) + "-" + digits.slice(7, 11);
+      }
+      if (digits.length <= 3) return digits;
+      if (digits.length <= 6) return digits.slice(0, 3) + "-" + digits.slice(3);
+      return digits.slice(0, 3) + "-" + digits.slice(3, 6) + "-" + digits.slice(6, 10);
+    }
+
+    function formatPhoneInput(input) {
+      input.value = formatPhoneNumber(input.value);
+    }
+
+    function renderEmergencyContacts() {
+      const savedView = $("savedContactsView");
+      const formView = $("contactFormView");
+      const list = $("savedContactsList");
+      const cancelBtn = $("cancelContactFormBtn");
+
+      if (!savedView || !formView || !list) return;
+
+      if (emergencyContacts.length === 0) {
+        savedView.style.display = "none";
+        formView.style.display = "block";
+        if (cancelBtn) cancelBtn.style.display = "none";
         return;
       }
 
-      box.textContent = "Saved contact: " + emergencyContact.name + " — " + emergencyContact.phone;
-      box.style.display = "block";
+      list.innerHTML = "";
+      emergencyContacts.forEach((contact, index) => {
+      const card = document.createElement("div");
+      card.className = "saved-contact-card";
+
+      // Line 1: Badge at the top, aligned left
+      const badge = document.createElement("div");
+      badge.className = "saved-contact-badge";
+      badge.textContent = "EMERGENCY CONTACT #" + (index + 1);
+
+      // Row below badge: holds Name + Phone on left, × centered on right
+      const bodyRow = document.createElement("div");
+      bodyRow.className = "saved-contact-body";
+
+      // Left group: Line 2 (Name) + Line 3 (Phone)
+      const details = document.createElement("div");
+      details.className = "saved-contact-details";
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "saved-contact-name";
+      nameEl.textContent = contact.name;
+
+      const phoneEl = document.createElement("div");
+      phoneEl.className = "saved-contact-phone";
+      phoneEl.textContent = formatPhoneNumber(contact.phone);
+
+      details.appendChild(nameEl);
+      details.appendChild(phoneEl);
+
+      // Right side: × centered between Line 2 and Line 3
+      const removeOneBtn = document.createElement("button");
+      removeOneBtn.className = "single-remove-btn";
+      removeOneBtn.title = "Remove " + contact.name;
+      removeOneBtn.textContent = "×";
+      removeOneBtn.onclick = () => removeSingleContact(index);
+
+      bodyRow.appendChild(details);
+      bodyRow.appendChild(removeOneBtn);
+
+      card.appendChild(badge);
+      card.appendChild(bodyRow);
+      list.appendChild(card);
+    });
+
+      savedView.style.display = "block";
+      formView.style.display = "none";
+      if (cancelBtn) cancelBtn.style.display = "block";
     }
 
-    function loadEmergencyContact() {
+    function openContactForm() {
+      $("contactName").value = "";
+      $("contactPhone").value = "";
+      $("savedContactsView").style.display = "none";
+      $("contactFormView").style.display = "block";
+      $("cancelContactFormBtn").style.display = emergencyContacts.length > 0 ? "block" : "none";
+    }
+
+    function closeContactForm() {
+      renderEmergencyContacts();
+    }
+
+    function loadEmergencyContacts() {
       try {
-        const saved = JSON.parse(localStorage.getItem("wristimalEmergencyContact") || "null");
-        if (saved && typeof saved.name === "string" && typeof saved.phone === "string") {
-          emergencyContact = saved;
-          $("contactName").value = saved.name;
-          $("contactPhone").value = saved.phone;
-          displaySavedContact();
+        const raw = JSON.parse(localStorage.getItem("wristimalEmergencyContacts") || "null");
+        if (Array.isArray(raw)) {
+          emergencyContacts = raw.filter(c => c && typeof c.name === "string" && typeof c.phone === "string");
+        } else {
+          const legacy = JSON.parse(localStorage.getItem("wristimalEmergencyContact") || "null");
+          if (legacy && typeof legacy.name === "string" && typeof legacy.phone === "string") {
+            emergencyContacts = [legacy];
+            localStorage.setItem("wristimalEmergencyContacts", JSON.stringify(emergencyContacts));
+            localStorage.removeItem("wristimalEmergencyContact");
+          }
         }
       } catch (err) {
         console.warn("Storage unavailable", err);
       }
+      renderEmergencyContacts();
     }
 
     function saveEmergencyContact() {
@@ -1593,66 +1855,69 @@
         return;
       }
 
-      emergencyContact = { name, phone };
+      emergencyContacts.push({ name, phone });
 
       try {
-        localStorage.setItem("wristimalEmergencyContact", JSON.stringify(emergencyContact));
+        localStorage.setItem("wristimalEmergencyContacts", JSON.stringify(emergencyContacts));
       } catch (err) {
         console.warn("Could not save contact", err);
       }
 
-      displaySavedContact();
-      showNotice("Demo contact saved in this browser.");
-    }
-
-    function removeEmergencyContact() {
-      emergencyContact = null;
-
-      try {
-        localStorage.removeItem("wristimalEmergencyContact");
-      } catch (err) {
-        // Ignore storage errors
-      }
-
       $("contactName").value = "";
       $("contactPhone").value = "";
-      displaySavedContact();
+      renderEmergencyContacts();
+      showNotice("Emergency contact added.");
+    }
+
+    function removeSingleContact(index) {
+      emergencyContacts.splice(index, 1);
+      try {
+        localStorage.setItem("wristimalEmergencyContacts", JSON.stringify(emergencyContacts));
+      } catch (err) {}
+      renderEmergencyContacts();
       showNotice("Contact removed.");
     }
 
+    // function removeAllEmergencyContacts() {
+    //   emergencyContacts = [];
+    //   try {
+    //     localStorage.removeItem("wristimalEmergencyContacts");
+    //   } catch (err) {}
+    //   renderEmergencyContacts();
+    //   showNotice("All saved contacts removed.");
+    // }
+
     function simulateEmergencyDetection() {
       if (!$("autoAlerts").checked) {
-        showNotice("Enable demo alerts first.");
+        showNotice("Enable alerts first.");
         return;
       }
-
       if (!live) {
         setMeasurements(128, 91, 6.8, "Emergency simulation");
       }
-
-      modeText("emergencyDetails", "Class demonstration values: 128 bpm, 91% SpO₂, 6.80 µS. Not a clinical emergency rule. No message sent.");
+      modeText("emergencyDetails", "Alert values: 128 bpm, 91% SpO₂, 6.80 µS. Notifying saved emergency contacts.");
       $("emergencyAlertPanel").style.display = "block";
-      showNotice("Example check-in shown. No notification sent.");
+      prepareEmergencyMessage();
     }
 
     function dismissEmergencyAlert() {
       $("emergencyAlertPanel").style.display = "none";
-      showNotice("Demo alert dismissed.");
+      showNotice("Alert dismissed.");
     }
 
     function prepareEmergencyMessage() {
-      if (!emergencyContact) {
-        showNotice("Save a contact first.");
+      if (emergencyContacts.length === 0) {
+        showNotice("Emergency detected, but no emergency contacts are saved.");
         return;
       }
-
-      if (!confirm("Open a draft text to " + emergencyContact.name + "? Nothing will be sent automatically.")) {
-        return;
-      }
-
-      const msg = "Wristimal class demonstration: Please check on me. This is a manually prepared TEST message.";
-      window.location.href = "sms:" + emergencyContact.phone + "?body=" + encodeURIComponent(msg);
+      const recipients = emergencyContacts.map(c => c.phone).join(",");
+      const msg = "Wristimal Emergency Alert: Abnormal vitals detected. Please check on me immediately.";
+      showNotice("Notifying " + emergencyContacts.length + " emergency contact(s)...");
+      window.location.href = "sms:" + recipients + "?body=" + encodeURIComponent(msg);
     }
+
+    loadEmergencyContacts();
+    updateProfileControls();
 
     /* ==========================================================================
        8. Web Bluetooth (ESP32 BLE) & Disconnection Handlers
@@ -1750,6 +2015,7 @@
 
       if (parts.length < 3 || parts.some(x => x.trim() === "")) return;
 
+      // 1. Parse numbers FIRST
       const [hrStr, spo2Str, edaStr, waveStr = "0"] = parts;
       const hr = Number(hrStr);
       const spo2 = Number(spo2Str);
@@ -1760,13 +2026,17 @@
 
       lastPacketAt = Date.now();
 
-      // 1. Update Skin Conductance (<span id="conductance">)
+      // 2. Feed Anxiety Mode & Profile graphs AFTER hr, spo2, eda are defined
+      if (hr > 0 && hr <= 300 && spo2 >= 0 && spo2 <= 100 && eda >= 0) {
+        if (typeof setMeasurements === "function") {
+          setMeasurements(hr, spo2, eda, "ESP32 readings");
+        }
+      }
+
+      // 3. Update top metric cards (keeping "—" when finger is off)
       const condEl = document.getElementById("conductance");
       if (condEl) condEl.textContent = eda.toFixed(2);
 
-      // 2. Update Heart Rate & SpO2 (show "—" when finger is off / 0)
-            // 2. Update Heart Rate & SpO2 across any matching span ID
-            // 2. Update Heart Rate & SpO2 across any matching span ID
       const hrEl = document.getElementById("heartRate");
       if (hrEl) hrEl.textContent = (hr > 0 && hr <= 300) ? hr : "—";
 
@@ -1776,30 +2046,20 @@
         if (el) el.textContent = spo2Display;
       });
 
-      // 3. Feed the 100Hz wave samples (spaced 10ms apart) into your Home graph!
+      // 4. Feed the 100Hz wave samples into your Home graph
       const count = waveSamples.length;
       waveSamples.forEach((val, idx) => {
         const sampleTime = lastPacketAt - (count - 1 - idx) * 10;
         addHeartRatePoint(val, "ESP32 readings", sampleTime);
       });
 
+      // 5. Evaluate thresholds & control blinking LED
+      evaluatePhysiologicalThresholds(hr, spo2, eda);
+
       bluetoothStatus("Connected — receiving measurements");
       modeText("monitoringState", "● BLE readings received");
-      modeText("statusTitle", "Receiving body signals");
-      modeText("statusMessage", "Values transmitted by ESP32. Medical assessment is not enabled.");
       modeText("statusLabel", "Connected");
-      modeText("stressLevel", "Not evaluated");
-      $("stressLevel").className = "metric-value good";
     }
-
-    // Check every second if the BLE data stream has gone stale (> 5 seconds)
-    setInterval(() => {
-      if (live && lastPacketAt && Date.now() - lastPacketAt > 5000) {
-        bluetoothStatus("Connected, but no data for more than 5 seconds");
-        modeText("monitoringState", "● Data stream stale");
-        modeText("dataSource", "Stale readings");
-      }
-    }, 1000);
 
     /* ==========================================================================
        9. Home Screen 100Hz Real-Time Pulse Wave Graph (5-Second Window)
@@ -1919,7 +2179,7 @@
 
       if (activePoints.length >= 5) {
         const sortedAbs = activePoints.map((p) => Math.abs(p.value)).sort((a, b) => a - b);
-        peakAmp = Math.max(25, sortedAbs[Math.floor(sortedAbs.length * 0.92)] * 1.25);
+        peakAmp = Math.max(25, sortedAbs[Math.floor(sortedAbs.length * 0.92)] * 0.95);
       }
 
       // Convert each point to 0–100: flat 0 when no finger, centered at 50 when finger is active
@@ -1974,6 +2234,215 @@
       }
       requestAnimationFrame(animateGraph);
     }
+    requestAnimationFrame(animateGraph);
+
+    // ==========================================
+    // Personal Baseline Calibration & Threshold Evaluator
+    // ==========================================
+    let isCalibrating = false;
+    let calStartTime = 0;
+    let calGsrSamples = [];
+    let gsrMean = null;
+    let gsrSD = 0.25; // Safe default SD until calibrated
+
+    let alertIsActive = false;
+    let highTriggerStart = 0;
+    let calmRecoveryStart = 0;
+
+    async function sendBleCommand(cmd) {
+      if (!wristimalCharacteristic) return;
+      try {
+        await wristimalCharacteristic.writeValue(new TextEncoder().encode(cmd));
+      } catch (e) {
+        console.warn("BLE command failed:", cmd, e);
+      }
+    }
+
+    function startBaselineCalibration() {
+      isCalibrating = true;
+      calStartTime = Date.now();
+      calGsrSamples = [];
+      modeText("calibrationStatus", "Calibrating for 5 seconds — stay relaxed and still...");
+      sendBleCommand("CAL");
+    }
+
+    function triggerManualEmergency() {
+      alertIsActive = true;
+      highTriggerStart = 0;
+      calmRecoveryStart = 0;
+      $("stopAlertBtn").style.display = "inline-block";
+      modeText("statusTitle", "URGENT: Emergency Help Requested");
+      modeText("statusMessage", "Wristband LED is blinking. Click 'Stop Alert' once safe.");
+      modeText("stressLevel", "Urgent Alert");
+      $("stressLevel").className = "metric-value danger";
+      sendBleCommand("ALERT");
+    }
+
+    function stopEmergencyAlert() {
+      alertIsActive = false;
+      highTriggerStart = 0;
+      calmRecoveryStart = 0;
+      $("stopAlertBtn").style.display = "none";
+      modeText("statusTitle", "Alert Cleared");
+      modeText("statusMessage", "Monitoring resumed.");
+      sendBleCommand("STOP");
+    }
+
+    function evaluatePhysiologicalThresholds(hr, spo2, eda) {
+      const now = Date.now();
+
+      // 1. Handle 5-second GSR Baseline & SD Calibration
+      if (isCalibrating) {
+        if (eda > 0.15) calGsrSamples.push(eda);
+        const elapsed = now - calStartTime;
+        if (elapsed >= 5000) {
+          isCalibrating = false;
+          if (calGsrSamples.length >= 5) {
+            const mean = calGsrSamples.reduce((a, b) => a + b, 0) / calGsrSamples.length;
+            const variance = calGsrSamples.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / calGsrSamples.length;
+            gsrMean = mean;
+            gsrSD = Math.max(0.15, Math.sqrt(variance));
+            modeText("calibrationStatus", `Calibrated Baseline: ${gsrMean.toFixed(2)} µS (±${gsrSD.toFixed(2)} SD)`);
+          } else {
+            modeText("calibrationStatus", "Calibration failed: rest fingers on GSR pads and retry.");
+          }
+        } else {
+          const secsLeft = Math.ceil((5000 - elapsed) / 1000);
+          modeText("calibrationStatus", `Calibrating... ${secsLeft}s remaining`);
+        }
+        return;
+      }
+
+      // Auto-seed baseline if user hasn't clicked Calibrate yet
+      if (gsrMean === null && eda > 0.15) {
+        gsrMean = eda;
+      }
+
+      let severity = 0; // 0 = Normal, 1 = Caution/Mild, 2 = High Priority, 3 = Urgent
+      let details = [];
+
+      // ==========================================
+      // SECTION 1: Heart Rate (HR) Thresholds
+      // ==========================================
+      if (hr > 0) {
+        if (hr > 140) {
+          severity = Math.max(severity, 3);
+          details.push("HR: Very elevated (>140 bpm)");
+        } else if (hr >= 120) {
+          severity = Math.max(severity, 2);
+          details.push("HR: Significantly elevated (120–140 bpm)");
+        } else if (hr >= 100) {
+          severity = Math.max(severity, 1);
+          details.push("HR: Elevated resting (100–120 bpm)");
+        } else if (hr < 40) {
+          severity = Math.max(severity, 2);
+          details.push("HR: Very low (<40 bpm — needs context)");
+        } else if (hr < 50) {
+          severity = Math.max(severity, 1);
+          details.push("HR: Low (<50 bpm — may be normal)");
+        } else {
+          details.push("HR: Typical resting (60–100 bpm)");
+        }
+      }
+
+      // ==========================================
+      // SECTION 2: Skin Conductance (GSR ± SD) -> Updates "Body Arousal" Card
+      // ==========================================
+      const arousalEl = $("stressLevel");
+      if (gsrMean !== null && eda > 0.15) {
+        const zScore = Math.abs(eda - gsrMean) / gsrSD;
+        if (zScore > 3) {
+          severity = Math.max(severity, 3);
+          if (arousalEl) { arousalEl.textContent = "Significant Arousal"; arousalEl.className = "metric-value danger"; }
+          details.push("GSR: >±3 SD (Significant arousal)");
+        } else if (zScore >= 2.5) {
+          severity = Math.max(severity, 2);
+          if (arousalEl) { arousalEl.textContent = "Elevated Arousal"; arousalEl.className = "metric-value warn"; }
+          details.push("GSR: ±3 SD (Elevated arousal)");
+        } else if (zScore >= 1.5) {
+          severity = Math.max(severity, 1);
+          if (arousalEl) { arousalEl.textContent = "Mild Change"; arousalEl.className = "metric-value warn"; }
+          details.push("GSR: ±2 SD (Mild change)");
+        } else {
+          if (arousalEl) { arousalEl.textContent = "Baseline"; arousalEl.className = "metric-value good"; }
+        }
+      } else if (arousalEl) {
+        arousalEl.textContent = "—";
+        arousalEl.className = "metric-value muted";
+      }
+
+      // ==========================================
+      // SECTION 3: Blood Oxygen (O2) Thresholds
+      // ==========================================
+      if (spo2 > 0) {
+        if (spo2 < 90) {
+          severity = Math.max(severity, 3);
+          details.push("O₂: Urgent alert (<90%)");
+        } else if (spo2 <= 92) {
+          severity = Math.max(severity, 2);
+          details.push("O₂: High priority alert (90–92%)");
+        } else if (spo2 <= 94) {
+          severity = Math.max(severity, 1);
+          details.push("O₂: Caution (93–94%)");
+        } else {
+          details.push("O₂: Normal (95–100%)");
+        }
+      }
+
+      // ==========================================
+      // Latching Blinking LED Alert & Auto-Calm Recovery
+      // ==========================================
+      if (severity >= 2) {
+        calmRecoveryStart = 0;
+        if (!alertIsActive) {
+          if (highTriggerStart === 0) highTriggerStart = now;
+          // Trigger blinking LED after 3 seconds of sustained High Priority / Urgent reading
+          if (now - highTriggerStart >= 3000) {
+            alertIsActive = true;
+            $("stopAlertBtn").style.display = "inline-block";
+            sendBleCommand("ALERT");
+          }
+        }
+      } else {
+        highTriggerStart = 0;
+        // Automatically stop blinking LED once user calms back to Normal (severity === 0) for 8 seconds
+        if (alertIsActive && severity === 0) {
+          if (calmRecoveryStart === 0) calmRecoveryStart = now;
+          if (now - calmRecoveryStart >= 8000) {
+            stopEmergencyAlert();
+          }
+        } else {
+          calmRecoveryStart = 0;
+        }
+      }
+
+      // ==========================================
+      // Update Top Status Card (#statusTitle & #statusMessage)
+      // ==========================================
+      const stateEl = $("monitoringState");
+      if (alertIsActive || severity >= 2) {
+        modeText("statusTitle", severity === 3 ? "Urgent Alert" : "High Priority Alert");
+        modeText("statusMessage", details.join(" · "));
+        if (stateEl) {
+          stateEl.textContent = alertIsActive ? "● Alert active — LED blinking" : "● Sustained elevation detected";
+          stateEl.className = "danger";
+        }
+      } else if (severity === 1) {
+        modeText("statusTitle", "Caution / Mild Change");
+        modeText("statusMessage", details.join(" · "));
+        if (stateEl) {
+          stateEl.textContent = "● Monitoring caution range";
+          stateEl.className = "warn";
+        }
+      } else {
+        modeText("statusTitle", "Typical Resting Range");
+        modeText("statusMessage", details.length ? details.join(" · ") : "Waiting for finger contact on sensors.");
+        if (stateEl) {
+          stateEl.textContent = "● Baseline / Normal";
+          stateEl.className = "good";
+        }
+      }
+    }
 
     /* ==========================================================================
        10. App Initialization
@@ -1985,13 +2454,12 @@
     updateProfileControls();
     clearMetricCards();
 
-    window.addEventListener("load", () => {
-    const splash = document.getElementById("splashScreen");
-    setTimeout(() => {
-      splash.classList.add("hidden");
-    }, 1500); // Displays for 1.5 seconds before fading out
-  });
-
+  //   window.addEventListener("load", () => {
+  //   const splash = document.getElementById("splashScreen");
+  //   setTimeout(() => {
+  //     splash.classList.add("hidden");
+  //   }, 1500); // Displays for 1.5 seconds before fading out
+  // });
   </script>
 </body>
 </html>
